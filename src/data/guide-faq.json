@@ -1,0 +1,92 @@
+{
+  "how-to-wash-a-backpack": [
+    { "q": "Can you put a backpack in the washing machine?", "a": "Only if its label allows it. Many fabric school and day packs say machine-washable on a gentle, cold cycle. Remove any frame first, close the zips and wash it inside a pillowcase or laundry bag. Packs with leather trim, waterproof coatings or rigid back panels should be hand washed." },
+    { "q": "How do you get the smell out of a backpack?", "a": "Empty it completely, wash it with mild detergent, rinse well and let it dry fully with every pocket open. Odour usually comes from moisture trapped in padding, so complete drying matters more than extra detergent. A sprinkle of baking soda left overnight in a dry pack can absorb what remains." },
+    { "q": "How long does a backpack take to dry?", "a": "Usually a day, and longer for padded straps and back panels. Hang it upside down with the pockets open in a ventilated place out of direct heat, and don't store it until the padding is dry all the way through, or it can develop mildew." }
+  ],
+  "how-to-wash-a-comforter": [
+    { "q": "Can a comforter go in a regular washing machine?", "a": "Only if it fits loosely. A comforter squeezed into a small drum doesn't get clean or rinsed properly, and the strain can damage the machine. Use a large-capacity front loader or a laundromat machine when it doesn't fit with room to move." },
+    { "q": "How often should you wash a comforter?", "a": "A comforter used with a duvet cover typically needs washing only a few times a year. Wash the cover with your sheets instead. Without a cover, wash it more often, following the care label." },
+    { "q": "How do you dry a comforter without ruining it?", "a": "Tumble-dry on low heat if the label allows, with dryer balls or clean tennis balls to break up clumps, and stop every 30 minutes to redistribute the filling. It is only done when the filling is dry all the way through; damp patches inside can turn musty." }
+  ],
+  "how-to-wash-shoes": [
+    { "q": "Can you put sneakers in the washing machine?", "a": "Many canvas and fabric sneakers can go in on a cold, gentle cycle inside a mesh bag, with laces and insoles removed. Leather, suede and shoes with glued soles or foam that the maker says not to soak should be cleaned by hand instead." },
+    { "q": "Should you put shoes in the dryer?", "a": "No. Heat can weaken adhesives, shrink materials and warp soles. Stuff the shoes with paper towels or newspaper and let them air-dry at room temperature, changing the paper when it gets damp." },
+    { "q": "How do you clean white shoe soles?", "a": "Scrub the rubber with a soft brush and a paste of baking soda and a little water or mild dish soap, then wipe clean. A melamine sponge can lift scuffs from rubber, but test it first on painted or coated parts, as it is mildly abrasive." }
+  ],
+  "how-to-wash-a-down-jacket": [
+    { "q": "Can you wash a down or puffer jacket at home?", "a": "Usually yes, if the label allows machine washing. Use a front loader or a top loader without a central agitator, a gentle cycle, cool or warm water as the label says, and a detergent made for down. Close every zip and snap first." },
+    { "q": "Why does a down jacket go flat and clumpy after washing?", "a": "Wet down clumps together and only lofts again once it is completely dry. Tumble-dry on low heat with dryer balls for several cycles, breaking up clumps by hand between them, until no damp spots remain." },
+    { "q": "Should you use fabric softener on a down jacket?", "a": "No. Fabric softener coats the down clusters and the shell fabric, which reduces loft and can affect water-repellent finishes. Use a down-specific or very mild detergent and rinse thoroughly." }
+  ],
+  "how-to-wash-towels": [
+    { "q": "What temperature should you wash towels at?", "a": "As hot as the care label allows. Many white cotton towels accept 60°C (140°F); coloured towels often say 40°C. Warmer washes remove body oils and odour better, but always stay within the label's maximum." },
+    { "q": "Why do clean towels still smell musty?", "a": "Usually because they stayed damp too long, or because detergent and fabric softener residue built up. Wash with less detergent, skip softener, make sure they dry completely and quickly, and don't leave wet towels in the machine." },
+    { "q": "Does fabric softener make towels less absorbent?", "a": "Yes, it can. Softener leaves a coating on the fibres that reduces absorbency over time. Use it rarely or not at all; tumble-drying with dryer balls also softens towels without the coating." }
+  ],
+  "how-to-wash-a-stuffed-animal": [
+    { "q": "Can stuffed animals go in the washing machine?", "a": "Many simple plush toys can, inside a pillowcase or mesh bag on a gentle, cool cycle. Toys with electronics, music boxes, glued-on parts, or older and fragile toys should be surface-cleaned by hand instead." },
+    { "q": "How do you dry a stuffed animal?", "a": "Air-dry it, squeezing gently in a towel first and reshaping the fur, or tumble-dry on the lowest or no-heat setting if the tag allows. Make sure the stuffing is dry right through to avoid mould inside the toy." },
+    { "q": "How do you clean a stuffed animal that can't be washed?", "a": "Wipe the surface with a cloth dampened in water and a drop of mild detergent, without soaking the stuffing, then wipe with a clean damp cloth and let it air-dry. Vacuum dust with a brush attachment first." }
+  ],
+  "how-to-wash-a-sleeping-bag": [
+    { "q": "Can you wash a sleeping bag in a washing machine?", "a": "Yes, if the label allows it, in a large front-loading machine without a central agitator, which can tear baffles. Use a gentle cycle and a detergent made for down or synthetic fill, as appropriate." },
+    { "q": "How often should you wash a sleeping bag?", "a": "Not often. Frequent washing wears the fill. Most people wash a bag once a season or when it smells or loses loft; a removable liner, washed after trips, keeps the bag itself clean longer." },
+    { "q": "How do you dry a down sleeping bag?", "a": "Tumble-dry on low heat with dryer balls, for several hours if needed, checking and breaking up clumps of down by hand. Lift it with both arms when wet: the weight of soaked down can tear internal baffles." }
+  ],
+  "how-to-clean-a-yoga-mat": [
+    { "q": "How often should you clean a yoga mat?", "a": "Wipe it down after sweaty sessions and give it a deeper clean every few weeks, or whenever it looks dirty or smells. Open-cell mats absorb more sweat and need cleaning more often than closed-cell ones." },
+    { "q": "Can you put a yoga mat in the washing machine?", "a": "Only if the maker says so. Most mats, especially natural rubber and open-cell ones, should be cleaned by hand, as machine washing can stretch, tear or break them down. Check the brand's instructions first." },
+    { "q": "What should you not use on a yoga mat?", "a": "Avoid harsh chemicals, undiluted essential oils, vinegar on natural rubber, and strong sun when drying: these can degrade the material or make it slippery. Mild soap and water are safe for most mats." }
+  ],
+  "how-to-clean-a-tie": [
+    { "q": "Can you wash a tie in the washing machine?", "a": "It isn't recommended. Ties have an inner lining and interfacing, and are cut on the bias, so machine washing can distort the shape. Most silk and wool ties are labelled dry clean only; spot cleaning is the safe home option." },
+    { "q": "How do you get a stain out of a silk tie?", "a": "Blot, don't rub, with a clean cloth. For a fresh water-based stain, dab with a little cold water; for grease, cornstarch or talc can absorb oil before you brush it off. Test anything on the back first, and take valuable ties to a dry cleaner." },
+    { "q": "How do you remove wrinkles from a tie?", "a": "Hang it or roll it loosely overnight; most creases relax on their own. If needed, steam it from a distance or press on low heat through a cloth, never directly, which can leave shine marks on silk." }
+  ],
+  "how-to-wash-a-dog-bed": [
+    { "q": "How often should you wash a dog bed?", "a": "Many owners wash the cover every week or two and the whole bed less often, and more often if the dog has allergies, fleas or accidents. Vacuuming hair between washes helps too." },
+    { "q": "What detergent is safe for washing a dog bed?", "a": "A mild, unscented detergent is the usual choice, rinsed well, since dogs lie on the bed and some react to fragrances. For urine odour, an enzyme cleaner breaks down the residue that ordinary detergent leaves behind." },
+    { "q": "Can you put a whole dog bed in the washing machine?", "a": "Only if the label allows it and it fits loosely. Many beds have a removable machine-washable cover over a foam insert that should be spot cleaned instead, since foam can tear and stays wet inside for a long time." }
+  ],
+  "how-to-wash-a-bra": [
+    { "q": "Is it better to hand wash or machine wash a bra?", "a": "Hand washing is gentlest and keeps underwires, lace and elastic in shape longest. If you machine wash, hook the clasps, use a lingerie bag and a cool, delicate cycle." },
+    { "q": "Can you put a bra in the dryer?", "a": "It's best not to. Heat breaks down elastic and can warp underwires and moulded cups. Lay it flat or hang it by the centre gore to air-dry, not by the straps, which can stretch." },
+    { "q": "How often should you wash a bra?", "a": "Guidance varies, but a common rule is after every two or three wears, or after each wear if you sweat heavily. Rotating between bras lets the elastic recover between wears." }
+  ],
+  "how-to-wash-a-mattress-protector": [
+    { "q": "How often should you wash a mattress protector?", "a": "Commonly every one to two months, and right away after spills, sweat-heavy nights or illness. Follow the care label for the temperature." },
+    { "q": "Can you put a waterproof mattress protector in the dryer?", "a": "Many allow low heat; high heat can melt or crack the waterproof backing. If the label says line-dry, air-dry it instead. Never iron the waterproof layer." },
+    { "q": "Should you use bleach on a mattress protector?", "a": "Only if the label shows the bleach symbol allowing it. Chlorine bleach can damage waterproof membranes and some fabrics; an oxygen-based stain remover is usually gentler where the label permits it." }
+  ],
+  "how-to-wash-microfiber-cloths": [
+    { "q": "Why shouldn't you use fabric softener on microfiber?", "a": "Softener coats the very fine fibres and clogs the spaces that trap dust and absorb liquid, so the cloths stop cleaning well. Wash them with plain detergent and no softener." },
+    { "q": "Can you wash microfiber cloths with other laundry?", "a": "It's better to wash them separately or only with other microfiber. Cotton and towels shed lint that the microfiber picks up and holds." },
+    { "q": "How do you restore microfiber cloths that stopped absorbing?", "a": "Wash them in warm water, as hot as the label allows, with a little detergent and no softener, then rinse well and air-dry or tumble on low heat. This can strip some of the residue that builds up over time." }
+  ],
+  "how-to-wash-a-shower-curtain": [
+    { "q": "Can you put a plastic shower curtain liner in the washing machine?", "a": "Many PEVA and vinyl liners can go in on a gentle, cool cycle, often with a couple of towels to scrub them. Check the packaging, and never put a plastic liner in the dryer, as heat can melt or warp it." },
+    { "q": "How do you get mildew off a shower curtain?", "a": "Wash it promptly with detergent; for fabric curtains, an oxygen bleach or, if the label allows, a chlorine bleach treatment helps. Rehang it fully stretched out to dry so moisture doesn't stay trapped in the folds." },
+    { "q": "How often should you wash a shower curtain?", "a": "Roughly monthly for the liner, more often in a poorly ventilated bathroom. Leaving the curtain drawn open across the tub after showers helps it dry and slows mildew." }
+  ],
+  "how-to-wash-a-bath-mat": [
+    { "q": "How often should you wash a bath mat?", "a": "About weekly, like towels, because it stays damp and collects skin cells and dirt. Wash it more often in a shared bathroom or if it smells musty." },
+    { "q": "Can you put a rubber-backed bath mat in the dryer?", "a": "Usually not on high heat: it can crack and peel the rubber backing. Check the label; many say tumble-dry low or line-dry." },
+    { "q": "Can bath mats be washed with towels?", "a": "Often yes, if the colours and temperatures on both labels match. Mats with rubber backing are best washed on their own or with a few towels on a gentler cycle." }
+  ],
+  "how-to-wash-a-memory-foam-pillow": [
+    { "q": "Can you put a memory foam pillow in the washing machine?", "a": "No, not the foam itself. Agitation can tear it and water soaks deep into the foam and takes a very long time to dry. Wash the removable cover instead, and spot clean the foam by hand." },
+    { "q": "How do you clean a memory foam pillow?", "a": "Vacuum it, then dab stains with a cloth dampened in water and a little mild detergent, without soaking the foam. Blot with a clean damp cloth and let it air-dry completely before putting the cover back on." },
+    { "q": "How do you get the smell out of memory foam?", "a": "New-foam smell usually fades after airing the pillow out in a ventilated room for a day or two. For lingering odours, sprinkle baking soda on the surface, leave it for a few hours and vacuum it off." }
+  ],
+  "how-to-wash-curtains": [
+    { "q": "Can you machine wash curtains?", "a": "Many cotton and polyester curtains can go in on a gentle cycle. Lined, blackout, velvet, silk and pleated curtains are often dry clean only. Check the label and remove hooks and weights first." },
+    { "q": "How do you stop curtains from shrinking?", "a": "Wash them in cool water on a gentle cycle and skip high heat in the dryer. Rehang them while still slightly damp so their own weight helps them hang straight." },
+    { "q": "How do you clean curtains without taking them down?", "a": "Vacuum them with the upholstery brush attachment from top to bottom, and use a handheld steamer to freshen the fabric if the label allows. This won't remove deep stains but helps between washes." }
+  ],
+  "how-to-wash-a-fleece-blanket": [
+    { "q": "How do you keep a fleece blanket soft after washing?", "a": "Wash it in cool water on a gentle cycle with mild detergent, skip fabric softener and tumble-dry on low or air-dry. High heat can melt or mat polyester fibres." },
+    { "q": "Why does a fleece blanket pill?", "a": "Friction and heat cause pilling. Wash fleece inside out or in a laundry bag, separate it from rough items like jeans and towels, and avoid hot drying cycles." },
+    { "q": "Can you dry a sherpa or fleece blanket in the dryer?", "a": "Usually on low heat or a no-heat setting if the label allows it. High heat can permanently flatten sherpa pile and fuse polyester fibres." }
+  ]
+}
