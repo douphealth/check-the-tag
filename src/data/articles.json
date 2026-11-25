@@ -1434,9 +1434,9 @@
   },
   {
    "slug": "how-to-wash-a-backpack",
-   "title": "How to wash a backpack",
-   "description": "How to clean a backpack safely: empty it, check the label, hand wash with mild detergent and a soft brush, and air-dry upside down with pockets open.",
-   "lead": "Backpacks often have coated fabrics, padding, leather trim and sometimes a frame. Hand washing is the safest approach unless the maker says machine washing is fine.",
+   "title": "How to wash a backpack (by hand or in the washing machine)",
+   "description": "Machine wash a backpack only if its label allows: cold, gentle cycle, inside a pillowcase. Otherwise hand wash with mild detergent. Always air-dry, never tumble-dry.",
+   "lead": "Most fabric school and day packs can be cleaned at home. Whether the washing machine is safe depends on the care label and on what the pack is made of: coated fabrics, leather trim, foam padding and frames all change the answer.",
    "sections": [
     {
      "heading": "Empty and prepare it",
@@ -1447,11 +1447,20 @@
     {
      "heading": "Check the label",
      "body": [
-      "Some backpacks say machine-washable on a gentle cycle in cold water; others say hand wash or spot clean only. Leather trims and waterproof coatings usually rule out machine washing."
+      "Look for the care label inside the main compartment or on a seam. A wash-tub symbol means it can be washed; a tub with a hand means hand wash only; a crossed-out tub means do not wash, so spot clean only.",
+      "Leather trim, waterproof or rubberised coatings, rigid back panels and built-in frames usually rule out the machine, even when the fabric itself would cope."
      ]
     },
     {
-     "heading": "Hand wash",
+     "heading": "Machine wash it (only if the label allows)",
+     "body": [
+      "Remove any frame, stays, hip belt or stiffening sheet, empty every pocket and close the zips so the teeth don't snag. Tuck loose straps inside.",
+      "Put the pack in a pillowcase or a mesh laundry bag, use a small amount of mild liquid detergent and no fabric softener, and choose a cold, gentle or delicates cycle with a low spin.",
+      "Skip the dryer afterwards. Heat can melt coatings, warp foam padding and damage zips."
+     ]
+    },
+    {
+     "heading": "Hand wash it (the safe default)",
      "body": [
       "Soak it in cool water with a little mild detergent, scrub dirty areas with a soft brush, and rinse until the water runs clear. Avoid harsh detergents that can strip water-repellent coatings."
      ]
