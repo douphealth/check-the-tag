@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { SiteLink as Link } from "@/components/ctt/SiteLink";
+import { createFileRoute } from "@tanstack/react-router";
 import { ExternalLink } from "lucide-react";
 import { LAST_REVIEWED, SOURCES } from "@/lib/ctt/provenance";
 import { PageHero } from "@/components/ctt/SiteChrome";

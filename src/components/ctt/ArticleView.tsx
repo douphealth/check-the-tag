@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { SiteLink as Link } from "@/components/ctt/SiteLink";
 import { motion } from "framer-motion";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import type { Article } from "@/lib/articles";

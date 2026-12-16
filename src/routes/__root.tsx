@@ -1,7 +1,7 @@
+import { SiteLink as Link } from "@/components/ctt/SiteLink";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
-  Link,
   createRootRouteWithContext,
   useRouter,
   HeadContent,
