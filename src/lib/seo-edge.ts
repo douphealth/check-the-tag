@@ -6,6 +6,7 @@
 // - Removes leftover Lovable template meta (author / twitter:site)
 // Site-specific values live in src/seo.config.ts.
 import { SEO } from "../seo.config";
+import { isEditorialAdEntry } from "./ad-entry";
 
 type Rewriter = {
   on(selector: string, handlers: Record<string, (x: never) => void>): Rewriter;
@@ -14,9 +15,9 @@ type Rewriter = {
 type RewriterCtor = new () => Rewriter;
 
 const ORIGIN = SEO.origin.replace(/\/$/, "");
-// Optional Google AdSense (auto ads). Set SEO.adsenseClient = "ca-pub-…" in src/seo.config.ts to enable the
-// head script and /ads.txt; empty = no ad code shipped at all.
-const ADSENSE = String((SEO as { adsenseClient?: string }).adsenseClient ?? "").trim();
+// Keep ownership verification separate from the eligible pages that load the ads script.
+const publisher = SEO.adsenseClient.trim();
+const ADSENSE = /^ca-pub-\d+$/.test(publisher) ? publisher : "";
 const CANON_HOST = new URL(ORIGIN).hostname;
 // Site-wide social preview image (1200x630, public/og-image.png). Used only on pages that set no og:image.
 const OG_IMAGE = `${ORIGIN}${(SEO as { ogImage?: string }).ogImage ?? "/og-image.png"}`;
@@ -116,7 +117,12 @@ export function seoRewrite(request: Request, response: Response): Response {
           if (!s.twCard) html += `<meta name="twitter:card" content="summary_large_image"/>`;
         }
         if (!s.robots) html += `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>`;
-        if (ADSENSE) html += `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE}" crossorigin="anonymous"></script>`;
+        if (ADSENSE) {
+          html += `<meta name="google-adsense-account" content="${ADSENSE}"/>`;
+          if (isEditorialAdEntry(url)) {
+            html += `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE}" crossorigin="anonymous"></script>`;
+          }
+        }
         if (html) end.before(html, { html: true });
       });
     } })

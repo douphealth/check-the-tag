@@ -23,7 +23,7 @@ export function MonetizePrivacy() {
       {m.ads && (
         <section className="mt-8">
           <h2 className="text-xl font-semibold">Advertising</h2>
-          <p className="mt-2 text-muted-foreground">This site includes Google AdSense code. When Google serves ads, Google and its partners may use cookies or similar technologies to select and measure ads. If privacy controls are displayed on the site, use them to review or change your choices. Manage ad personalisation at <a className="text-primary underline-offset-4 hover:underline" href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google Ad Settings</a> and read <a className="text-primary underline-offset-4 hover:underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses data from partner sites</a>.</p>
+          <p className="mt-2 text-muted-foreground">Selected Check The Tag pages may load Google AdSense code. When Google serves ads, Google and its partners may use cookies or similar technologies to select and measure ads. If privacy controls are displayed on the site, use them to review or change your choices. Manage ad personalisation at <a className="text-primary underline-offset-4 hover:underline" href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google Ad Settings</a> and read <a className="text-primary underline-offset-4 hover:underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses data from partner sites</a>.</p>
         </section>
       )}
     </>

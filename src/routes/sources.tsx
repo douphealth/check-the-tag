@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ExternalLink } from "lucide-react";
 import { LAST_REVIEWED, SOURCES } from "@/lib/ctt/provenance";
 import { PageHero } from "@/components/ctt/SiteChrome";
@@ -56,6 +56,15 @@ function Sources() {
         </div>
       </section>
 
+      <section className="mx-auto mt-14 max-w-5xl px-5" aria-labelledby="examples">
+        <div className="rounded-3xl border bg-card p-7">
+          <h2 id="examples" className="text-3xl">How worked examples are made</h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Each clinic example starts with a decision someone has to make: whether a wash programme matches the bars, whether a dryer setting adds heat, or whether the label is clear enough to act. We write an illustrative scenario, annotate only the visible marks and link the public sources for that label system.</p>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">The example opens in the same decoder readers use. Automated checks compare the example’s marks with the catalogue and verify the resulting instructions, including what the decoder leaves unresolved. That tests the software, not the result on a garment.</p>
+          <Link to="/label-clinic" className="mt-4 inline-flex min-h-11 items-center font-bold underline underline-offset-4">Read the eight annotated examples</Link>
+        </div>
+      </section>
+
       <div className="mx-auto mt-14 grid max-w-5xl gap-5 px-5 md:grid-cols-2">
         <section className="rounded-3xl border bg-caution/35 p-7" aria-labelledby="artwork-status">
           <h2 id="artwork-status" className="text-2xl">Artwork and trademark status</h2>
@@ -66,8 +75,10 @@ function Sources() {
 
         <section className="rounded-3xl border bg-card p-7" aria-labelledby="corrections">
           <h2 id="corrections" className="text-2xl">Corrections and change history</h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">A correction report should identify the stable symbol ID, quote the applicable source and edition, and explain the expected wording. High-risk interpretation errors should be corrected before release.</p>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">For a correction, include the page link or symbol ID, what you think is wrong, and a source if you have one. The issue tracker is public; do not include personal details or private garment photos.</p>
+          <a href="https://github.com/douphealth/check-the-tag/issues/new?title=Care%20guidance%20correction" className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-bold underline underline-offset-4">Report a care guidance error <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" /></a>
           <ol className="mt-4 space-y-3 text-sm text-muted-foreground">
+            <li><strong className="text-foreground">2026-12-16:</strong> Added worked label examples, decision notes on common symbols, and a public correction route.</li>
             <li><strong className="text-foreground">2026-12-16:</strong> Replaced generic tips with advice for each mark, separated regional dry-cleaning meanings, and stopped the decoder from recommending a drying method when a do-not-dry warning conflicts.</li>
             <li><strong className="text-foreground">2026-11-17:</strong> Clarified five categories, separated drying and professional subcategories, added absent/unreadable states, and removed unsupported review and tracking claims.</li>
             <li><strong className="text-foreground">2026-11-01:</strong> Initial source ledger and editorial comparison recorded.</li>

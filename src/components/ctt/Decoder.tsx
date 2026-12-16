@@ -19,6 +19,7 @@ export function Decoder() {
   const [states, setStates] = useState<CategoryStates>({});
   const [pendingStandard, setPendingStandard] = useState<Standard | null>(null);
   const [name, setName] = useState("");
+  const [exampleLoaded, setExampleLoaded] = useState(false);
 
   useEffect(() => {
     const shared = parseShare(window.location.search);
@@ -27,6 +28,7 @@ export function Decoder() {
     setSel(shared.selected);
     setFabric(shared.fabric);
     setStates(shared.states);
+    setExampleLoaded(shared.demo);
   }, []);
 
   const steps = getSteps(standard);
@@ -43,6 +45,7 @@ export function Decoder() {
     setStates({});
     setStep("wash");
     setPendingStandard(null);
+    setExampleLoaded(false);
   };
   const switchStd = (next: Standard) => {
     if (next === standard) return;
@@ -72,7 +75,11 @@ export function Decoder() {
       return next;
     });
   };
-  const shareUrl = () => `${window.location.origin}/?${serializeShare(sel, standard, fabric, states).toString()}`;
+  const shareUrl = () => {
+    const params = serializeShare(sel, standard, fabric, states);
+    if (exampleLoaded) params.set("demo", "1");
+    return `${window.location.origin}/?${params}`;
+  };
   const copy = async (text: string, message: string) => {
     try {
       await navigator.clipboard.writeText(text);
@@ -85,6 +92,13 @@ export function Decoder() {
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
       <div className="min-w-0 rounded-3xl border bg-card p-5 shadow-soft md:p-7">
+        {exampleLoaded && (
+          <aside className="mb-5 rounded-2xl border bg-sage/40 p-4 text-sm leading-relaxed" aria-label="Practice label">
+            <p className="font-bold">Practice example loaded</p>
+            <p className="mt-1 text-muted-foreground">These marks came from a teaching example, not your garment.</p>
+            <a href="/#decoder" className="mt-1 inline-flex min-h-9 items-center font-bold underline underline-offset-4">Start with my own tag</a>
+          </aside>
+        )}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex rounded-full bg-muted p-1" aria-label="Care label system">
             {(Object.keys(STANDARDS) as Standard[]).map((s) => (
@@ -169,8 +183,8 @@ export function Decoder() {
         )}
 
         <div className="mt-6 flex flex-wrap gap-2">
-          <button onClick={() => { setStandard("iso"); setSel(DEMO); setFabric("wool"); setStates({}); setStep("wash"); }} className="min-h-11 rounded-full border px-4 py-2 text-sm font-semibold hover:bg-muted">Try a consistent wool-label example</button>
-          {(sel.length > 0 || Object.keys(states).length > 0) && <button onClick={() => { setSel([]); setStates({}); }} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-muted-foreground hover:text-foreground"><RotateCcw className="h-4 w-4" />Clear</button>}
+          <button onClick={() => { setStandard("iso"); setSel(DEMO); setFabric("wool"); setStates({}); setStep("wash"); setExampleLoaded(true); }} className="min-h-11 rounded-full border px-4 py-2 text-sm font-semibold hover:bg-muted">Try a consistent wool-label example</button>
+          {(sel.length > 0 || Object.keys(states).length > 0) && <button onClick={() => { setSel([]); setStates({}); setExampleLoaded(false); }} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-muted-foreground hover:text-foreground"><RotateCcw className="h-4 w-4" />Clear</button>}
         </div>
       </div>
 

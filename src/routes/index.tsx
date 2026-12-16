@@ -39,6 +39,7 @@ function Index() {
               <a href="#decoder" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-semibold text-ink-foreground shadow-lift transition-transform hover:-translate-y-0.5">Decode a label <ArrowRight className="h-4 w-4" /></a>
               <Link to="/symbols" className="inline-flex min-h-12 items-center gap-2 rounded-full border bg-card px-6 py-3.5 font-semibold hover:bg-muted">Browse 78 symbols</Link>
             </div>
+            <Link to="/label-clinic" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-bold underline underline-offset-4">Learn with eight worked labels <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
           </div>
           <HeroOrbit />
         </div>
@@ -55,6 +56,7 @@ function Index() {
         <Decoder />
       </section>
 
+      <ClinicTeaser />
       <Stats />
       <Methodology />
 
@@ -125,6 +127,30 @@ function Stats() {
             <p className="font-display text-5xl text-clay">{n}</p><p className="mt-2 text-sm text-muted-foreground">{l}</p>
           </motion.div>
         ))}
+      </div>
+    </section>
+  );
+}
+
+function ClinicTeaser() {
+  return (
+    <section className="mx-auto max-w-7xl px-5 pt-16" aria-labelledby="clinic-teaser">
+      <div className="grid gap-6 rounded-3xl border bg-ink-gradient p-6 sm:p-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:items-center">
+        <div>
+          <p className="eyebrow text-ink-foreground/80">Care Label Clinic</p>
+          <h2 id="clinic-teaser" className="mt-2 text-3xl leading-tight sm:text-4xl">Which little mark changes what you do?</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-foreground/85">
+            Read eight annotated labels, compare common mistakes, and load each example into the decoder. See why a wool jumper can need a different cycle at the same temperature, and what to do when a drying mark is unreadable.
+          </p>
+          <Link to="/label-clinic" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-background px-5 py-3 text-sm font-bold text-ink">
+            Explore the worked examples <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="grid gap-2 text-sm">
+          <Link to="/label-clinic" hash="wool-jumper" className="rounded-xl border border-ink-foreground/30 px-4 py-3 font-semibold hover:bg-white/10">30°C on a wool tag</Link>
+          <Link to="/label-clinic" hash="unreadable-drying-mark" className="rounded-xl border border-ink-foreground/30 px-4 py-3 font-semibold hover:bg-white/10">A faded drying mark</Link>
+          <Link to="/label-clinic" hash="one-dot-no-steam" className="rounded-xl border border-ink-foreground/30 px-4 py-3 font-semibold hover:bg-white/10">One dot on a U.S. iron mark</Link>
+        </div>
       </div>
     </section>
   );

@@ -1,13 +1,13 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { AlertTriangle, ArrowLeft, ExternalLink } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { SYMBOL_BY_ID, SYMBOLS, STANDARDS } from "@/lib/ctt/catalog";
 import { SOURCES } from "@/lib/ctt/provenance";
 import { SymbolIcon } from "@/components/ctt/SymbolIcon";
 import { GROUP_LABEL } from "@/lib/groups";
-import { counterpart, howToRead, symbolAnswer, symbolFaq } from "@/lib/symbol-content";
+import { counterpart, howToRead, symbolFaq } from "@/lib/symbol-content";
+import { clinicCasesForSymbol } from "@/lib/clinic-cases";
+import { SYMBOL_DECISIONS } from "@/lib/symbol-decisions";
 import { symbolTips } from "@/lib/symbol-tips";
-import { AmazonPicks } from "@/components/AmazonPicks";
-import { symbolPicks } from "@/lib/picks";
 
 export const Route = createFileRoute("/symbols/$id")({
   loader: ({ params }) => {
@@ -31,6 +31,8 @@ function SymbolPage() {
   const twin = counterpart(s);
   const faq = symbolFaq(s);
   const tips = symbolTips(s);
+  const decision = SYMBOL_DECISIONS[s.id];
+  const examples = clinicCasesForSymbol(s.id).slice(0, 3);
   const ld = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }).replace(/</g, "\\u003c");
   const groupAll = SYMBOLS.filter((x) => x.group === s.group && x.standard === s.standard);
   const related = SYMBOLS.filter((x) => x.group === s.group && x.standard === s.standard && x.id !== s.id);
@@ -54,10 +56,15 @@ function SymbolPage() {
       </div>
       <section className="mt-16 grid gap-8 md:grid-cols-2">
         <div>
-          <h2 className="text-3xl">What does this symbol mean?</h2>
-          <p className="mt-4 text-lg leading-relaxed">{symbolAnswer(s)}</p>
-          <h3 className="mt-8 text-xl font-semibold">How to recognise it</h3>
-          <p className="mt-2 text-muted-foreground leading-relaxed">{howToRead(s)}</p>
+          <h2 className="text-3xl">How to recognise it</h2>
+          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{howToRead(s)}</p>
+          {decision && (
+            <div className="mt-6 rounded-2xl border bg-sage/25 p-5">
+              <p className="eyebrow text-muted-foreground">Real-world decision</p>
+              <h3 className="mt-2 text-2xl font-semibold">{decision.question}</h3>
+              <p className="mt-2 text-sm leading-relaxed">{decision.answer}</p>
+            </div>
+          )}
         </div>
         <div className="rounded-3xl border bg-card p-6">
           <h2 className="text-2xl">{s.standard === "iso" ? "Closest U.S. care mark" : "Closest international care mark"}</h2>
@@ -67,6 +74,25 @@ function SymbolPage() {
           <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-muted-foreground">{tips.map((t) => <li key={t}>{t}</li>)}</ul>
         </div>
       </section>
+      {examples.length > 0 && (
+        <section className="mt-12 rounded-3xl border bg-card p-5 sm:p-7" aria-labelledby="symbol-clinic">
+          <p className="eyebrow text-muted-foreground">Care Label Clinic</p>
+          <h2 id="symbol-clinic" className="mt-2 text-3xl">See it in a worked example</h2>
+          <ul className="mt-4 grid gap-3 md:grid-cols-2">
+            {examples.map((example) => (
+              <li key={example.slug}>
+                <Link to="/label-clinic" hash={example.slug} className="flex h-full items-start justify-between gap-3 rounded-xl border bg-background p-4 hover:bg-muted">
+                  <span className="min-w-0">
+                    <span className="block font-bold">{example.title}</span>
+                    <span className="mt-1 block text-sm text-muted-foreground">{example.question}</span>
+                  </span>
+                  <ArrowRight className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {groupAll.length > 1 && (
         <section className="mt-16">
           <h2 className="text-3xl">All {STANDARDS[s.standard].short} {GROUP_LABEL[s.group]?.toLowerCase()} symbols compared</h2>
@@ -79,7 +105,6 @@ function SymbolPage() {
         <div className="mt-6 divide-y rounded-2xl border">{faq.map((x) => <div key={x.q} className="p-5"><h3 className="font-semibold">{x.q}</h3><p className="mt-2 text-muted-foreground leading-relaxed">{x.a}</p></div>)}</div>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       </section>
-      <div className="-mx-5"><AmazonPicks title="Optional care supplies" intro="Check the garment’s full label and the product directions before using anything." picks={symbolPicks(s)} /></div>
       {related.length > 0 && (
         <section className="mt-20">
           <h2 className="text-3xl">Related {GROUP_LABEL[s.group]?.toLowerCase()} marks</h2>

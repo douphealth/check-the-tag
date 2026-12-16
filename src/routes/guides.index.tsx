@@ -21,6 +21,12 @@ function Page() {
   return (
     <>
       <PageHero eyebrow="Care guides" title="Answers for laundry-day mishaps." lead="Shrunken sweaters, faded blacks, missing labels and how ISO differs from U.S. marks." />
+      <div className="mx-auto mb-7 max-w-7xl px-5">
+        <Link to="/label-clinic" className="flex min-h-14 items-center justify-between gap-4 rounded-2xl border bg-sage/30 px-5 py-4 font-bold hover:bg-sage/50">
+          <span>Care Label Clinic: eight annotated examples</span>
+          <ArrowUpRight className="h-5 w-5 shrink-0" aria-hidden="true" />
+        </Link>
+      </div>
       <div className="mx-auto grid max-w-7xl gap-5 px-5 sm:grid-cols-2 lg:grid-cols-3">
         {GUIDE_ARTICLES.map((a, i) => (
           <Link key={a.slug} to="/guides/$slug" params={{ slug: a.slug }} className="tile group relative flex flex-col overflow-hidden rounded-3xl border bg-card">
