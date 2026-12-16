@@ -2,12 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SEO } from "@/seo.config";
 import { MonetizePrivacy } from "@/components/MonetizePrivacy";
 
-const UPDATED = "2026-11-18";
+const UPDATED = "2026-12-16";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({ meta: [
     { title: `Privacy policy | ${SEO.name}` },
-    { name: "description", content: `How ${SEO.name} handles data: no accounts, no analytics cookies, and clearly labelled partner links.` },
+    { name: "description", content: `How ${SEO.name} handles saved garments, service providers, advertising and partner links.` },
   ] }),
   component: PrivacyPage,
 });
@@ -19,7 +19,7 @@ function PrivacyPage() {
       <p className="mt-3 text-sm text-muted-foreground">Last updated {UPDATED}</p>
       <section className="mt-8">
         <h2 className="text-xl font-semibold">What we collect</h2>
-        <p className="mt-2 text-muted-foreground">{SEO.name} has no accounts and never asks for your name, email or payment details. We do not use analytics or tracking cookies.</p>
+        <p className="mt-2 text-muted-foreground">{SEO.name} has no accounts and never asks for your name, email or payment details. We do not run our own website analytics. See the advertising and partner sections below for third-party data use.</p>
       </section>
       <section className="mt-8">
         <h2 className="text-xl font-semibold">Stored in your browser</h2>
@@ -27,7 +27,7 @@ function PrivacyPage() {
       </section>
       <section className="mt-8">
         <h2 className="text-xl font-semibold">Hosting and fonts</h2>
-        <p className="mt-2 text-muted-foreground">The site is served by Cloudflare, which processes technical request data such as IP address and browser type to deliver and protect it. Fonts load from Google Fonts, which receives your IP address when they download.</p>
+        <p className="mt-2 text-muted-foreground">The site is served by Cloudflare, which processes technical request data such as IP address and browser type to deliver and protect it. Google receives technical request data when your browser downloads fonts from Google Fonts. Error reports may also process technical information needed to diagnose problems.</p>
       </section>
       <MonetizePrivacy />
       <section className="mt-8">

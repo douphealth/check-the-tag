@@ -1,5 +1,5 @@
 export type Standard = "iso" | "us";
-export interface Glyph { type: string; mode?: string; temp?: number; bars?: number; dots?: number; heat?: string; shade?: boolean; modifier?: boolean; [k: string]: unknown }
+export interface Glyph { type: string; mode?: string; temp?: number; bars?: number; dots?: number; heat?: string; shade?: boolean; modifier?: boolean; letter?: string; ambient?: boolean; fill?: boolean; steamOnly?: boolean; [k: string]: unknown }
 export interface CareSymbol { id: string; standard: Standard; group: string; title: string; meaning: string; risk: string; glyph: Glyph }
 export interface Step { id: string; label: string; short: string; number: string; caption: string }
 export interface Fabric { id: string; title: string; hint: string }
