@@ -11,9 +11,9 @@ export const SEO = {
   lang: "en",
   logo: "/mark.svg" as string | undefined,
   sameAs: [] as string[],
-  sectionNames: {} as Record<string, string>,
+  sectionNames: { "label-clinic": "Care Label Clinic" } as Record<string, string>,
   keepTrailingSlash: false,
-  // Google AdSense publisher ID ("ca-pub-…"). Empty = no ad code and no /ads.txt.
+  // Google AdSense publisher ID ("ca-pub-…"). Empty = no verifier, ad loader or /ads.txt.
   adsenseClient: "ca-pub-1683804561757910",
 };
 
@@ -26,6 +26,7 @@ export function seoPages(): SeoPage[] {
   return [
     { path: "/", title: "Check The Tag — laundry care label decoder", section: "Start here" },
     { path: "/symbols", title: "All laundry care symbols explained", section: "Start here" },
+    { path: "/label-clinic", title: "Care Label Clinic: eight worked examples", section: "Start here", desc: "Annotated laundry tags with practical decisions, decoder links and source notes.", lastmod: "2026-12-16" },
     { path: "/fabrics", title: "Fabric care guides", section: "Start here" },
     { path: "/guides", title: "Laundry guides", section: "Start here" },
     { path: "/wash-day", title: "Wash day planner", section: "Start here" },

@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 const NAV = [
   { to: "/", label: "Decoder" },
   { to: "/symbols", label: "Symbols" },
+  { to: "/label-clinic", label: "Label Clinic" },
   { to: "/fabrics", label: "Fabrics" },
   { to: "/guides", label: "Guides" },
   { to: "/wash-day", label: "Wash day" },
@@ -28,7 +29,7 @@ export function SiteHeader() {
           <img src="/mark.svg" alt="" className="h-8 w-8 transition-transform hover:rotate-6" />
           Check The Tag
         </Link>
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
           {NAV.map((n) => (
             <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/" }}
               className="rounded-full px-4 py-2 text-sm font-medium transition-colors"
@@ -38,15 +39,13 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <button className="md:hidden" aria-label="Menu" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+        <button className="grid min-h-11 min-w-11 place-items-center lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>{open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
       </div>
-      {open && (
-        <nav className="flex flex-col gap-1 border-t bg-background px-5 py-3 md:hidden">
+      <nav id="mobile-menu" aria-label="Mobile navigation" className={cn("flex-col gap-1 border-t bg-background px-5 py-3 lg:hidden", open ? "flex" : "hidden")}>
           {NAV.map((n) => (
             <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 font-medium">{n.label}</Link>
           ))}
-        </nav>
-      )}
+      </nav>
     </header>
   );
 }

@@ -14,4 +14,11 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches the new label clinic without changing the existing lookup and planner routes", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/label-clinic").at(-1)?.routeId).toBe("/label-clinic");
+    expect(router.matchRoutes("/symbols/iso-wash-none").at(-1)?.routeId).toBe("/symbols/$id");
+    expect(router.matchRoutes("/wash-day").at(-1)?.routeId).toBe("/wash-day");
+  });
 });
