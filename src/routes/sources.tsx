@@ -68,6 +68,7 @@ function Sources() {
           <h2 id="corrections" className="text-2xl">Corrections and change history</h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">A correction report should identify the stable symbol ID, quote the applicable source and edition, and explain the expected wording. High-risk interpretation errors should be corrected before release.</p>
           <ol className="mt-4 space-y-3 text-sm text-muted-foreground">
+            <li><strong className="text-foreground">2026-12-16:</strong> Replaced generic tips with advice for each mark, separated regional dry-cleaning meanings, and stopped the decoder from recommending a drying method when a do-not-dry warning conflicts.</li>
             <li><strong className="text-foreground">2026-11-17:</strong> Clarified five categories, separated drying and professional subcategories, added absent/unreadable states, and removed unsupported review and tracking claims.</li>
             <li><strong className="text-foreground">2026-11-01:</strong> Initial source ledger and editorial comparison recorded.</li>
           </ol>

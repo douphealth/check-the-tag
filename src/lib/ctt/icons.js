@@ -32,11 +32,11 @@ export function iconSvg(symbol,options={}){
     content+=bars(g.bars||0);
   }else if(g.type==='natural'){
     content+=`<rect x="16" y="15" width="68" height="68" rx="1"/>`;
-    if(g.mode==='line')content+=`<path d="M50 28 V71"/>`;
-    if(g.mode==='drip-line')content+=`<path d="M41 28 V71 M59 28 V71"/>`;
+    if(g.mode==='line')content+=symbol.standard==='us'?`<path d="M17 16 Q50 48 83 16"/>`:`<path d="M50 28 V71"/>`;
+    if(g.mode==='drip-line')content+=symbol.standard==='us'?`<path d="M32 27 V71 M50 27 V71 M68 27 V71"/>`:`<path d="M41 28 V71 M59 28 V71"/>`;
     if(g.mode==='flat')content+=`<path d="M27 50 H73"/>`;
     if(g.mode==='drip-flat')content+=`<path d="M27 42 H73 M27 59 H73"/>`;
-    if(g.shade)content+=`<path d="M17 38 L40 15" stroke-width="3.5"/>`;
+    if(g.shade)content+=symbol.standard==='us'?`<path d="M17 38 L39 16 M17 50 L51 16"/>`:`<path d="M17 38 L40 15" stroke-width="3.5"/>`;
   }else if(g.type==='iron'){
     content+=`<path d="M19 71 Q18 62 22 49 L31 33 Q36 25 48 25 H67 Q75 25 78 32 L84 58 L87 71 Z M20 71 H87"/>`;
     if(g.mode==='none')content+=cross(19,18,82,78);
@@ -47,7 +47,7 @@ export function iconSvg(symbol,options={}){
   }else if(g.type==='dryclean'||g.type==='wetclean'){
     content+=`<circle cx="50" cy="47" r="30"/>`;
     if(g.mode==='none')content+=cross(20,18,80,79);
-    else content+=`<text x="50" y="59" text-anchor="middle" stroke="none" fill="currentColor" font-family="Arial,sans-serif" font-size="36" font-weight="700">${g.letter}</text>`;
+    if(g.mode!=='none'||g.type==='wetclean')content+=`<text x="50" y="59" text-anchor="middle" stroke="none" fill="currentColor" font-family="Arial,sans-serif" font-size="36" font-weight="700">${g.letter}</text>`;
     content+=bars(g.bars||0);
   }else if(g.type==='extras'){
     if(g.mode==='no-wring')content+=`<path d="M20 44 C25 24 75 24 80 44 C83 56 68 65 50 63 C37 62 34 52 43 48 C51 43 59 50 55 56 M18 24 L82 79 M82 24 L18 79"/>`;

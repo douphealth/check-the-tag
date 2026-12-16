@@ -1,5 +1,6 @@
 import type { Pick } from "@/components/AmazonPicks";
 import type { CareSymbol } from "@/lib/ctt/catalog";
+import { isProhibitedTreatment } from "@/lib/symbol-tips";
 
 /** Product categories that follow directly from what a care symbol or fabric guide allows. */
 const P = {
@@ -17,7 +18,6 @@ const P = {
   flatRack: { label: "Flat sweater drying rack", query: "sweater drying rack flat", why: "Mesh rack for drying knitwear flat so it keeps its shape." },
   iron: { label: "Steam iron with temperature dial", query: "steam iron", why: "Pick a model whose settings match the dots on your labels." },
   cloth: { label: "Pressing cloth", query: "pressing cloth ironing", why: "Protects dark and delicate fabrics from shine." },
-  spray: { label: "Wrinkle release spray", query: "wrinkle release spray", why: "Smooths creases without an iron. Test on a hidden area first." },
   bag: { label: "Breathable garment bag", query: "breathable garment bag", why: "Stores professionally cleaned items without trapping moisture." },
   steamer: { label: "Handheld garment steamer", query: "handheld garment steamer", why: "Refreshes items between professional cleans. Check the label first." },
   softBrush: { label: "Soft-bristle cleaning brush", query: "soft bristle cleaning brush", why: "Lifts dirt from fabric without roughing up the surface." },
@@ -38,17 +38,17 @@ const P = {
 } satisfies Record<string, Pick>;
 
 export function symbolPicks(s: CareSymbol): Pick[] {
-  const g = s.glyph as { type?: string; mode?: string; heat?: string; bars?: number };
+  if (isProhibitedTreatment(s) || s.glyph.modifier) return [];
+  const g = s.glyph;
   switch (g.type) {
     case "wash":
-      if (g.mode === "none") return [P.steamer, P.bag];
-      if (g.mode === "hand") return [P.wool, P.delicate, P.flatRack];
+      if (g.mode === "hand") return [P.delicate];
       return (g.bars ?? 0) > 0 ? [P.delicate, P.mesh] : [P.detergent, P.catcher, P.mesh];
-    case "bleach": return g.mode === "none" ? [P.enzyme] : [P.oxygen, P.enzyme];
-    case "tumble": return g.heat === "none" ? [P.rack, P.flatRack] : [P.balls];
+    case "bleach": return [P.oxygen];
+    case "tumble": return g.heat === "no-heat" ? [] : [P.balls];
     case "natural": return /flat/.test(g.mode ?? "") ? [P.flatRack] : [P.rack];
-    case "iron": return g.mode === "none" ? [P.spray] : g.mode === "no-steam" ? [P.cloth] : [P.iron, P.cloth];
-    case "dryclean": case "wetclean": return g.mode === "none" ? [] : [P.bag];
+    case "iron": return g.mode === "no-steam" || (s.standard === "iso" && g.dots === 1) ? [P.cloth] : [P.iron, P.cloth];
+    case "dryclean": case "wetclean": return [];
     default: return [];
   }
 }

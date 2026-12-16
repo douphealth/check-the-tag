@@ -130,6 +130,7 @@ export function decodeCare(ids=[],standard='iso',fabric='unknown',categoryStates
   const ironModifier=chosen.find(s=>s.group==='iron'&&s.glyph.modifier);
   const iron=ironBase||ironModifier,dryclean=byGroup(chosen,'dryclean'),wetclean=byGroup(chosen,'wetclean');
   const extra=chosen.filter(s=>s.group==='extras');
+  const noDry=extra.find(s=>s.glyph.mode==='no-dry');
   const phrases=[];
   const details=[];
   const addPhrase=(group,label,text,symbol)=>{phrases.push(text);details.push({group,label,text,symbolId:symbol?.id||null});};
@@ -142,11 +143,11 @@ export function decodeCare(ids=[],standard='iso',fabric='unknown',categoryStates
     addPhrase('wash','Washing',washPhrase,washBase||washModifier);
   }
   if(bleach) addPhrase('bleach','Bleaching',shortBleach(bleach),bleach);
-  if(tumble){
+  if(tumble&&!noDry){
     if(tumbleBase)addPhrase('tumble','Machine drying',shortTumble(tumbleBase),tumbleBase);
     if(tumbleModifier)addPhrase('tumble','Dryer cycle',tumbleModifier.glyph.bars===2?'Use a delicate/gentle tumble-dry cycle':'Use a permanent-press tumble-dry cycle',tumbleModifier);
   }
-  if(natural) addPhrase('natural','Air drying',shortNatural(natural),natural);
+  if(natural&&!noDry) addPhrase('natural','Air drying',shortNatural(natural),natural);
   if(ironBase) addPhrase('iron','Ironing',shortIron(ironBase,safeStandard),ironBase);
   if(ironModifier) addPhrase('iron','Steam restriction','Do not use steam',ironModifier);
   if(dryclean) addPhrase('dryclean','Dry cleaning',shortPro(dryclean),dryclean);
@@ -173,19 +174,19 @@ export function decodeCare(ids=[],standard='iso',fabric='unknown',categoryStates
   if(iron?.glyph.mode==='no-steam'||ironModifier) pushRisk('Steam restriction',(ironModifier||iron).risk,'important');
   if(dryclean?.glyph.mode==='none') pushRisk('Do not dry clean',dryclean.risk,'important');
   if(wetclean?.glyph.mode==='none') pushRisk('No professional wet cleaning',wetclean.risk,'important');
-  if(natural?.glyph.mode.includes('drip')) pushRisk('Avoid spin extraction','A drip-drying mark means the garment should not be spin-extracted before drying.');
-  if(natural?.glyph.shade) pushRisk('Keep out of direct sun','The shade line means dry out of direct sunlight.');
-  if(natural?.glyph.mode==='flat') pushRisk('Support the garment while drying','Hanging a wet article marked “dry flat” can pull it out of shape.');
+  if(!noDry&&natural?.glyph.mode.includes('drip')) pushRisk('Avoid spin extraction','A drip-drying mark means the garment should not be spin-extracted before drying.');
+  if(!noDry&&natural?.glyph.shade) pushRisk('Keep out of direct sun','The shade line means dry out of direct sunlight.');
+  if(!noDry&&natural?.glyph.mode==='flat') pushRisk('Support the garment while drying','Hanging a wet article marked “dry flat” can pull it out of shape.');
   if(wash?.glyph.mode==='machine' && (wash.glyph.bars===2||washModifier?.glyph.bars===2)) pushRisk('Very gentle means very gentle','Use substantially reduced agitation; a regular wash cycle does not match this mark.');
   if(wash && tumble && wash.glyph.mode==='none'&&tumble.glyph.heat!=='none') pushRisk('Double-check your tag','“Do not wash” next to a tumble-dry permission is unusual. Check that both symbols belong to the same garment.','check');
-  if(extra.some(s=>s.glyph.mode==='no-dry') && (tumble?.glyph.heat!=='none'&&!!tumble || !!natural)) pushRisk('Possible conflicting marks','A “do not dry” warning appears with another drying instruction. Recheck the original label.','check');
+  if(noDry && ((tumble&&tumble.glyph.heat!=='none') || natural)) pushRisk('Possible conflicting marks','A “do not dry” warning appears with another drying instruction. No drying method is recommended until you recheck the original label.','check');
   let fibreNote = fabricIds.has(fabric)&&fabric!=='unknown'?cautionForFiber[fabric]:null;
   const hasUnspecifiedTemp = !!wash && wash.glyph.mode==='machine' && !washBase?.glyph.temp;
   const notices=[];
   if(hasUnspecifiedTemp) notices.push('The selected wash-cycle mark does not specify water temperature. Check for dots or written instructions.');
   if(ironModifier&&!ironBase) notices.push('A “no steam” mark does not specify whether ironing is allowed or its maximum temperature; inspect the remaining tag.');
-  if(tumbleModifier&&!tumbleBase) notices.push('The chosen dryer-cycle mark does not specify a heat setting; consult the complete label.');
-  if(!tumble&&!natural&&chosen.length&&!requestedStates.dry) notices.push('No drying method entered. This guide does not assume the garment is dryer-safe.');
+  if(tumbleModifier&&!tumbleBase&&!noDry) notices.push('The chosen dryer-cycle mark does not specify a heat setting; consult the complete label.');
+  if(!noDry&&!tumble&&!natural&&chosen.length&&!requestedStates.dry) notices.push('No drying method entered. This guide does not assume the garment is dryer-safe.');
   if(unreadable.length) notices.push(`Unreadable: ${unreadable.map(id=>CARE_CATEGORIES.find(c=>c.id===id).label).join(', ')}. No instruction is inferred for ${unreadable.length===1?'this category':'these categories'}.`);
   if(absent.length) notices.push(`Marked not on the label: ${absent.map(id=>CARE_CATEGORIES.find(c=>c.id===id).label).join(', ')}. Absence is not treated as permission.`);
   if(!chosen.length) notices.push('Pick the marks you can see. Nothing is inferred from unselected symbols.');
