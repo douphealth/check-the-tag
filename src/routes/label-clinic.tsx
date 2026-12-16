@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { SiteLink as Link } from "@/components/ctt/SiteLink";
+import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight, BookOpen, ExternalLink } from "lucide-react";
 import { SymbolIcon } from "@/components/ctt/SymbolIcon";
 import {

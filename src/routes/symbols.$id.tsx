@@ -1,4 +1,5 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { SiteLink as Link } from "@/components/ctt/SiteLink";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import { AlertTriangle, ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { SYMBOL_BY_ID, SYMBOLS, STANDARDS } from "@/lib/ctt/catalog";
 import { SOURCES } from "@/lib/ctt/provenance";

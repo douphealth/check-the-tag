@@ -18,3 +18,17 @@ export function isEditorialAdEntry({ pathname, searchParams }: URL): boolean {
   }
   return pathname === "/label-clinic" || /^\/(?:fabrics|guides)\/[a-z\d-]+$/.test(pathname);
 }
+
+// A loaded third-party runtime outlives TanStack's in-document route changes.
+// Use a new document when the current and destination routes differ in policy.
+export function crossesAdEntryBoundary(currentHref: string, nextHref: string): boolean {
+  const localOrigin = "https://check-the-tag.invalid";
+  try {
+    const current = new URL(currentHref, localOrigin);
+    const next = new URL(nextHref, current);
+    if (current.origin !== next.origin) return false;
+    return isEditorialAdEntry(current) !== isEditorialAdEntry(next);
+  } catch {
+    return false;
+  }
+}

@@ -90,7 +90,7 @@ export function Decoder() {
   };
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
       <div className="min-w-0 rounded-3xl border bg-card p-5 shadow-soft md:p-7">
         {exampleLoaded && (
           <aside className="mb-5 rounded-2xl border bg-sage/40 p-4 text-sm leading-relaxed" aria-label="Practice label">
@@ -188,7 +188,7 @@ export function Decoder() {
         </div>
       </div>
 
-      <div id="instructions" className="scroll-mt-24 lg:sticky lg:top-20 lg:self-start">
+      <div id="instructions" className="min-w-0 scroll-mt-24 lg:sticky lg:top-20 lg:self-start">
         <div className="relative overflow-hidden rounded-3xl bg-ink-gradient p-6 shadow-lift grain md:p-7">
           <div className="flex items-center gap-5">
             <div className="relative h-20 w-20 shrink-0" aria-hidden="true">

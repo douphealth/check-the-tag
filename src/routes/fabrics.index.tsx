@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { SiteLink as Link } from "@/components/ctt/SiteLink";
+import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { FABRIC_ARTICLES, fabricImage } from "@/lib/articles";
 import { PageHero } from "@/components/ctt/SiteChrome";
