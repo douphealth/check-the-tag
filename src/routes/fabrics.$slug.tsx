@@ -3,6 +3,8 @@ import { FABRIC_ARTICLES, fabricImage } from "@/lib/articles";
 import { ArticleView } from "@/components/ctt/ArticleView";
 import { AmazonPicks } from "@/components/AmazonPicks";
 import { fabricPicks } from "@/lib/picks";
+import { RelatedLinks } from "@/components/RelatedLinks";
+import { fabricGuides, otherFabrics } from "@/lib/related";
 
 export const Route = createFileRoute("/fabrics/$slug")({
   loader: ({ params }) => {
@@ -20,5 +22,5 @@ export const Route = createFileRoute("/fabrics/$slug")({
 
 function Page() {
   const a = Route.useLoaderData();
-  return <><ArticleView a={a} back="/fabrics" kind="fabrics" image={fabricImage(a.slug)} /><AmazonPicks title="Products for caring for this fabric" intro="Matched to this fabric guide. Always follow the garment's own care label first." picks={fabricPicks(a.slug)} /></>;
+  return <><ArticleView a={a} back="/fabrics" kind="fabrics" image={fabricImage(a.slug)} /><AmazonPicks title="Products for caring for this fabric" intro="Matched to this fabric guide. Always follow the garment's own care label first." picks={fabricPicks(a.slug)} /><RelatedLinks title="Care guides that involve this fabric" items={fabricGuides(a.slug)} kind="guides" /><RelatedLinks title="Other fabrics" items={otherFabrics(a.slug)} kind="fabrics" /></>;
 }
