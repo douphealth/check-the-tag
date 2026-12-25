@@ -1,123 +1,121 @@
 import { SiteLink as Link } from "@/components/ctt/SiteLink";
-import { createFileRoute, notFound } from "@tanstack/react-router";
-import { AlertTriangle, ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
-import { SYMBOL_BY_ID, SYMBOLS, STANDARDS } from "@/lib/ctt/catalog";
-import { SOURCES } from "@/lib/ctt/provenance";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
+import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
+import { STANDARDS } from "@/lib/ctt/catalog";
 import { SymbolIcon } from "@/components/ctt/SymbolIcon";
-import { GROUP_LABEL } from "@/lib/groups";
-import { counterpart, howToRead, symbolFaq } from "@/lib/symbol-content";
+import { TextTable } from "@/components/ctt/TextTable";
+import { counterpart } from "@/lib/symbol-content";
 import { clinicCasesForSymbol } from "@/lib/clinic-cases";
 import { SYMBOL_DECISIONS } from "@/lib/symbol-decisions";
-import { symbolTips } from "@/lib/symbol-tips";
+import { SYMBOL_GROUPS, SYMBOL_GROUP_BY_SLUG, movedSymbolPath, symbolTarget, symbolsOf } from "@/lib/symbol-groups";
 
 export const Route = createFileRoute("/symbols/$id")({
-  loader: ({ params }) => {
-    const s = SYMBOL_BY_ID.get(params.id);
-    if (!s) throw notFound();
-    return { id: s.id };
+  loader: async ({ params }) => {
+    const group = SYMBOL_GROUP_BY_SLUG.get(params.id);
+    if (group) {
+      const { SYMBOL_PAGE_TEXT } = await import("@/lib/symbol-page");
+      return { slug: group.slug, text: SYMBOL_PAGE_TEXT[group.slug]! };
+    }
+    // The address of a single mark from before the pages were joined. The server answers these
+    // in seo-edge.ts; this covers links followed inside the running app.
+    const moved = movedSymbolPath(`/symbols/${params.id}`);
+    if (moved) throw redirect({ to: "/symbols/$id", params: { id: moved.path.slice("/symbols/".length) }, hash: moved.hash, statusCode: 301, replace: true });
+    throw notFound();
   },
   head: ({ loaderData }) => {
-    const s = loaderData ? SYMBOL_BY_ID.get(loaderData.id) : undefined;
-    if (!s) return { meta: [{ title: "Symbol not found | Check The Tag" }, { name: "robots", content: "noindex" }] };
-    const t = `${s.title} — ${GROUP_LABEL[s.group]} symbol meaning (${STANDARDS[s.standard].short}) | Check The Tag`;
-    return { meta: [{ title: t }, { name: "description", content: `${s.title} care label symbol (${STANDARDS[s.standard].short}): ${s.meaning}`.slice(0, 158) }, { property: "og:title", content: t }, { property: "og:description", content: s.meaning }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary" }] };
+    const group = loaderData ? SYMBOL_GROUP_BY_SLUG.get(loaderData.slug) : undefined;
+    if (!loaderData || !group) return { meta: [{ title: "Symbol not found | Check The Tag" }, { name: "robots", content: "noindex" }] };
+    const title = `${group.title}: ${symbolsOf(group).length} marks explained | Check The Tag`;
+    const { description } = loaderData.text;
+    return { meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary" }] };
   },
-  component: SymbolPage,
+  component: SymbolGroupPage,
 });
 
-function SymbolPage() {
-  const { id } = Route.useLoaderData();
-  const s = SYMBOL_BY_ID.get(id)!;
-  const src = s.standard === "us" ? SOURCES["ftc"]! : SOURCES["ginetex"]!;
-  const twin = counterpart(s);
-  const faq = symbolFaq(s);
-  const tips = symbolTips(s);
-  const decision = SYMBOL_DECISIONS[s.id];
-  const examples = clinicCasesForSymbol(s.id).slice(0, 3);
-  const ld = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }).replace(/</g, "\\u003c");
-  const groupAll = SYMBOLS.filter((x) => x.group === s.group && x.standard === s.standard);
-  const related = SYMBOLS.filter((x) => x.group === s.group && x.standard === s.standard && x.id !== s.id);
+const linkClass = "inline-flex min-h-11 items-center gap-1.5 font-semibold underline decoration-ink/35 underline-offset-4 hover:decoration-ink";
+
+function SymbolGroupPage() {
+  const { slug, text } = Route.useLoaderData();
+  const group = SYMBOL_GROUP_BY_SLUG.get(slug)!;
+  const marks = symbolsOf(group);
+  const at = SYMBOL_GROUPS.indexOf(group);
+  const other = group.standard === "iso" ? "U.S." : "international";
   return (
     <div className="mx-auto max-w-6xl px-5 pt-10">
-      <Link to="/symbols" className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" />All symbols</Link>
-      <div className="mt-8 grid gap-10 md:grid-cols-[1fr_1.2fr]">
-        <div className="relative grid aspect-square place-items-center overflow-hidden rounded-[2.5rem] bg-ink-gradient grain">
-          <SymbolIcon symbol={s} className="h-3/5 w-3/5 animate-rise" />
-        </div>
-        <div className="self-center">
-          <p className="eyebrow text-muted-foreground">{STANDARDS[s.standard].name} · {GROUP_LABEL[s.group]}</p>
-          <h1 className="mt-3 text-5xl leading-tight md:text-6xl">{s.title}</h1>
-          <p className="mt-6 text-xl leading-relaxed">{s.meaning}</p>
-          {s.risk && <div className="mt-6 flex gap-3 rounded-2xl border bg-accent/20 p-5"><AlertTriangle className="h-5 w-5 shrink-0 text-destructive" /><p className="text-sm">{s.risk}</p></div>}
-          <p className="mt-5 text-sm text-muted-foreground">Follow the complete garment label and any accompanying written instructions.</p>
-          <a href={src.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline">Source: {src.name} · {src.edition} <ExternalLink className="h-3.5 w-3.5" /></a>
-          <p className="mt-3 text-xs text-muted-foreground">Editorial source mapping; no independent certification claimed. <Link to="/sources" className="underline underline-offset-4">Review method and artwork status</Link>.</p>
-          <div className="mt-8"><Link to="/" hash="decoder" search={{ std: s.standard, s: s.id }} className="inline-flex min-h-12 items-center rounded-full bg-ink px-6 py-3 font-semibold text-ink-foreground">Start decoding with this mark</Link></div>
-        </div>
+      <Link to="/symbols" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" aria-hidden="true" />All symbols</Link>
+      <header className="mt-6 max-w-3xl">
+        <p className="eyebrow text-muted-foreground">{STANDARDS[group.standard].name}</p>
+        <h1 className="mt-3 text-4xl leading-tight md:text-6xl">{group.title}</h1>
+        <p className="mt-6 text-xl leading-relaxed">{text.lead}</p>
+      </header>
+
+      <nav aria-label="Marks on this page" className="mt-10">
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+          {marks.map((s) => (
+            <li key={s.id}>
+              <a href={`#${s.id}`} className="tile flex h-full flex-col items-center gap-2 rounded-2xl border bg-card p-4 text-center">
+                <SymbolIcon symbol={s} className="h-12 w-12 text-ink" /><span className="text-xs font-semibold">{s.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <section className="mt-14 grid gap-8 lg:grid-cols-[1fr_1.1fr]">
+        <div className="space-y-4 text-lg leading-relaxed">{text.intro.map((p) => <p key={p}>{p}</p>)}</div>
+        <TextTable table={text.table} className="self-start" />
+      </section>
+
+      <div className="mt-16 space-y-6">
+        {marks.map((s) => {
+          const note = text.notes[s.id]!;
+          const decision = SYMBOL_DECISIONS[s.id];
+          const twin = counterpart(s);
+          const example = clinicCasesForSymbol(s.id)[0];
+          return (
+            <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className="grid scroll-mt-24 gap-5 rounded-3xl border bg-card p-5 target:border-clay target:ring-2 target:ring-clay sm:grid-cols-[9rem_1fr] sm:gap-8 md:p-8">
+              <div className="relative grid h-36 w-36 place-items-center overflow-hidden rounded-3xl bg-ink-gradient grain"><SymbolIcon symbol={s} className="h-3/5 w-3/5" /></div>
+              <div className="min-w-0">
+                <h2 id={`${s.id}-title`} className="text-2xl md:text-3xl">{s.title}</h2>
+                <p className="mt-2 text-sm font-semibold text-muted-foreground">{note.looks}</p>
+                {note.body.map((p) => <p key={p} className="mt-3 leading-relaxed">{p}</p>)}
+                {decision && (
+                  <div className="mt-5 rounded-2xl border bg-sage/25 p-5">
+                    <h3 className="text-lg font-semibold">{decision.question}</h3>
+                    <p className="mt-2 leading-relaxed">{decision.answer}</p>
+                  </div>
+                )}
+                <p className="mt-3 flex flex-wrap gap-x-6 text-sm">
+                  <Link to="/" hash="decoder" search={{ std: s.standard, s: s.id }} className={linkClass}>Decode with this mark</Link>
+                  {twin && <Link to="/symbols/$id" params={{ id: symbolTarget(twin.id).slug }} hash={twin.id} className={linkClass}>Closest {other} mark</Link>}
+                  {example && <Link to="/label-clinic" hash={example.slug} className={linkClass}>Worked example</Link>}
+                </p>
+              </div>
+            </section>
+          );
+        })}
       </div>
-      <section className="mt-16 grid gap-8 md:grid-cols-2">
-        <div>
-          <h2 className="text-3xl">How to recognise it</h2>
-          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{howToRead(s)}</p>
-          {decision && (
-            <div className="mt-6 rounded-2xl border bg-sage/25 p-5">
-              <p className="eyebrow text-muted-foreground">Real-world decision</p>
-              <h3 className="mt-2 text-2xl font-semibold">{decision.question}</h3>
-              <p className="mt-2 text-sm leading-relaxed">{decision.answer}</p>
-            </div>
-          )}
-        </div>
-        <div className="rounded-3xl border bg-card p-6">
-          <h2 className="text-2xl">{s.standard === "iso" ? "Closest U.S. care mark" : "Closest international care mark"}</h2>
-          {twin ? (<Link to="/symbols/$id" params={{ id: twin.id }} className="mt-4 flex items-center gap-4 hover:opacity-80"><SymbolIcon symbol={twin} className="h-14 w-14 shrink-0 text-ink" /><span><span className="block font-semibold">{twin.title}</span><span className="text-sm text-muted-foreground">{twin.meaning}</span></span></Link>)
-            : <p className="mt-4 text-sm text-muted-foreground">No direct equivalent in the {s.standard === "iso" ? "US (FTC / ASTM)" : "ISO 3758"} system in our catalogue. Read the full label and any written instructions.</p>}
-          <h3 className="mt-8 text-lg font-semibold">How to follow this mark</h3>
-          <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-muted-foreground">{tips.map((t) => <li key={t}>{t}</li>)}</ul>
-        </div>
+
+      <div className="mt-16 grid gap-10 md:grid-cols-2">
+        {text.closing.map((c) => (
+          <section key={c.heading}>
+            <h2 className="text-3xl">{c.heading}</h2>
+            {c.body.map((p) => <p key={p} className="mt-4 text-lg leading-relaxed text-muted-foreground">{p}</p>)}
+          </section>
+        ))}
+      </div>
+
+      <section className="mt-16 rounded-3xl border bg-muted/60 p-6" aria-labelledby="sources">
+        <h2 id="sources" className="text-xl font-semibold">Sources</h2>
+        <ul className="mt-2">
+          {text.sources.map((s) => <li key={s.href}><a href={s.href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline">{s.label}<ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /></a></li>)}
+        </ul>
       </section>
-      {examples.length > 0 && (
-        <section className="mt-12 rounded-3xl border bg-card p-5 sm:p-7" aria-labelledby="symbol-clinic">
-          <p className="eyebrow text-muted-foreground">Care Label Clinic</p>
-          <h2 id="symbol-clinic" className="mt-2 text-3xl">See it in a worked example</h2>
-          <ul className="mt-4 grid gap-3 md:grid-cols-2">
-            {examples.map((example) => (
-              <li key={example.slug}>
-                <Link to="/label-clinic" hash={example.slug} className="flex h-full items-start justify-between gap-3 rounded-xl border bg-background p-4 hover:bg-muted">
-                  <span className="min-w-0">
-                    <span className="block font-bold">{example.title}</span>
-                    <span className="mt-1 block text-sm text-muted-foreground">{example.question}</span>
-                  </span>
-                  <ArrowRight className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-      {groupAll.length > 1 && (
-        <section className="mt-16">
-          <h2 className="text-3xl">All {STANDARDS[s.standard].short} {GROUP_LABEL[s.group]?.toLowerCase()} symbols compared</h2>
-          <div className="mt-6 overflow-x-auto rounded-2xl border"><table className="w-full text-sm"><thead><tr className="text-left"><th className="p-3">Symbol</th><th className="p-3">Meaning</th></tr></thead>
-            <tbody>{groupAll.map((x) => <tr key={x.id} className={`border-t ${x.id === s.id ? "bg-accent/20" : ""}`}><td className="p-3 font-semibold whitespace-nowrap">{x.id === s.id ? x.title : <Link to="/symbols/$id" params={{ id: x.id }} className="underline-offset-4 hover:underline">{x.title}</Link>}</td><td className="p-3 text-muted-foreground">{x.meaning}</td></tr>)}</tbody></table></div>
-        </section>
-      )}
-      <section className="mt-16">
-        <h2 className="text-3xl">Frequently asked questions</h2>
-        <div className="mt-6 divide-y rounded-2xl border">{faq.map((x) => <div key={x.q} className="p-5"><h3 className="font-semibold">{x.q}</h3><p className="mt-2 text-muted-foreground leading-relaxed">{x.a}</p></div>)}</div>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
-      </section>
-      {related.length > 0 && (
-        <section className="mt-20">
-          <h2 className="text-3xl">Related {GROUP_LABEL[s.group]?.toLowerCase()} marks</h2>
-          <div className="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6">
-            {related.map((r) => (
-              <Link key={r.id} to="/symbols/$id" params={{ id: r.id }} className="tile flex flex-col items-center gap-2 rounded-2xl border bg-card p-4 text-center">
-                <SymbolIcon symbol={r} className="h-12 w-12 text-ink" /><span className="text-xs font-semibold">{r.title}</span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
+
+      <nav aria-label="Other symbol pages" className="mt-10 flex flex-wrap justify-between gap-x-6 text-sm">
+        {at > 0 && <Link to="/symbols/$id" params={{ id: SYMBOL_GROUPS[at - 1]!.slug }} className={linkClass}><ArrowLeft className="h-4 w-4" aria-hidden="true" />{SYMBOL_GROUPS[at - 1]!.title}</Link>}
+        {at < SYMBOL_GROUPS.length - 1 && <Link to="/symbols/$id" params={{ id: SYMBOL_GROUPS[at + 1]!.slug }} className={linkClass}>{SYMBOL_GROUPS[at + 1]!.title}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
+      </nav>
     </div>
   );
 }

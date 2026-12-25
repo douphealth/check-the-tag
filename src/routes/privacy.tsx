@@ -14,7 +14,7 @@ export const Route = createFileRoute("/privacy")({
 
 function PrivacyPage() {
   return (
-    <main className="mx-auto max-w-3xl px-5 py-16">
+    <div className="mx-auto max-w-3xl px-5 py-16">
       <h1 className="text-4xl font-bold tracking-tight">Privacy policy</h1>
       <p className="mt-3 text-sm text-muted-foreground">Last updated {UPDATED}</p>
       <section className="mt-8">
@@ -34,6 +34,6 @@ function PrivacyPage() {
         <h2 className="text-xl font-semibold">Changes</h2>
         <p className="mt-2 text-muted-foreground">We update this page whenever the data practices above change, and the date at the top shows the latest version.</p>
       </section>
-    </main>
+    </div>
   );
 }

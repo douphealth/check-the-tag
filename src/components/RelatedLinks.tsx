@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import type { Article } from "@/lib/articles";
+import type { ArticleCard } from "@/lib/articles";
 
 /** A titled list of internal links to guides or fabric pages. Renders nothing when empty. */
-export function RelatedLinks({ title, items, kind }: { title: string; items: Article[]; kind: "guides" | "fabrics" }) {
+export function RelatedLinks({ title, items, kind }: { title: string; items: Pick<ArticleCard, "slug" | "title">[]; kind: "guides" | "fabrics" }) {
   if (!items.length) return null;
   return (
     <nav className="mx-auto my-10 w-full max-w-6xl px-5" aria-label={title}>
@@ -13,10 +13,9 @@ export function RelatedLinks({ title, items, kind }: { title: string; items: Art
             <Link
               to={kind === "guides" ? "/guides/$slug" : "/fabrics/$slug"}
               params={{ slug: a.slug }}
-              className="block h-full rounded-xl border border-border p-4 transition hover:border-primary"
+              className="flex h-full min-h-11 items-center rounded-xl border border-border p-4 font-semibold transition hover:border-primary"
             >
-              <span className="block font-semibold">{a.title}</span>
-              <span className="mt-1 block text-sm text-muted-foreground line-clamp-2">{a.description}</span>
+              {a.title}
             </Link>
           </li>
         ))}

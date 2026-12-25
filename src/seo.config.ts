@@ -1,7 +1,5 @@
 // Site-wide SEO settings used by src/lib/seo-edge.ts, /sitemap.xml and /llms.txt.
-export type SeoPage = { path: string; title: string; section?: string; desc?: string; lastmod?: string };
-import { FABRIC_ARTICLES, GUIDE_ARTICLES } from "@/lib/articles";
-import { SYMBOLS } from "@/lib/ctt/catalog";
+// The list of pages is in src/lib/seo-pages.ts, because this file is also part of the browser script.
 
 export const SEO = {
   origin: "https://checkthetag.shop",
@@ -18,21 +16,6 @@ export const SEO = {
 };
 
 export const LLMS_NOTES: string[] = [
-  "Symbol meanings follow ISO 3758:2023 and ASTM D5489; each symbol page lists its standard and risk notes.",
+  "Symbol meanings follow ISO 3758:2023 and ASTM D5489; the 78 marks stand on 13 pages by treatment and system, each mark with its own anchor.",
   "Advice is general fabric-care guidance; follow the garment manufacturer's label when it differs."
 ];
-
-export function seoPages(): SeoPage[] {
-  return [
-    { path: "/", title: "Check The Tag — laundry care label decoder", section: "Start here" },
-    { path: "/symbols", title: "All laundry care symbols explained", section: "Start here" },
-    { path: "/label-clinic", title: "Care Label Clinic: eight worked examples", section: "Start here", desc: "Annotated laundry tags with practical decisions, decoder links and source notes.", lastmod: "2026-12-16" },
-    { path: "/fabrics", title: "Fabric care guides", section: "Start here" },
-    { path: "/guides", title: "Laundry guides", section: "Start here" },
-    { path: "/wash-day", title: "Wash day planner", section: "Start here" },
-    { path: "/sources", title: "Sources and standards", section: "Start here" },
-    ...SYMBOLS.map((s) => ({ path: `/symbols/${s.id}`, title: `${s.title} — care symbol meaning`, section: "Care symbols", desc: s.meaning })),
-    ...FABRIC_ARTICLES.map((a) => ({ path: `/fabrics/${a.slug}`, title: a.title, section: "Fabric guides", desc: a.description })),
-    ...GUIDE_ARTICLES.map((a) => ({ path: `/guides/${a.slug}`, title: a.title, section: "Laundry guides", desc: a.description })),
-  ];
-}

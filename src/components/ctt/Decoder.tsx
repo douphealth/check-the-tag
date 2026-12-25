@@ -144,7 +144,7 @@ export function Decoder() {
         </div>
         <p className="mt-3 text-sm text-muted-foreground">{steps.find((s) => s.id === step)?.caption}</p>
 
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div key={standard + step} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.18 }} className="mt-5 space-y-6">
             {sections.map((section) => (
               <section key={section.group} aria-label={section.group === "tumble" ? "Tumble drying" : section.group === "natural" ? "Air drying" : section.group === "dryclean" ? "Dry cleaning" : section.group === "wetclean" ? "Wet cleaning" : undefined}>
@@ -199,9 +199,9 @@ export function Decoder() {
               <span className="absolute inset-0 grid place-items-center font-display text-xl">{result.coverage}/5</span>
             </div>
             <div>
-              <p className="eyebrow opacity-60">Label progress</p>
+              <p className="eyebrow opacity-85">Label progress</p>
               <p className="mt-1 text-sm font-semibold">{result.coverage} of 5 care categories entered</p>
-              <p className="mt-1 text-xs opacity-70">Drying combines tumble + air. Professional care keeps dry + wet cleaning separate.</p>
+              <p className="mt-1 text-xs opacity-85">Drying combines tumble + air. Professional care keeps dry + wet cleaning separate.</p>
             </div>
           </div>
 
@@ -216,9 +216,9 @@ export function Decoder() {
             </AnimatePresence>
           </div>
 
-          <p className="eyebrow mt-6 opacity-60">Your label says</p>
+          <p className="eyebrow mt-6 opacity-85">Your label says</p>
           <div aria-live="polite" aria-atomic="true" className="mt-2">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.p key={result.sentence} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="font-display text-2xl leading-snug">
                 {result.sentence || "Pick only the marks you can see. Nothing is guessed from unselected symbols."}
               </motion.p>

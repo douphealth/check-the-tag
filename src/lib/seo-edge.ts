@@ -1,12 +1,14 @@
 // Edge SEO layer (runs in src/server.ts around the TanStack Start handler).
 // - 301s the production *.pages.dev host to the canonical domain (duplicate-content fix)
 // - 301s trailing-slash URLs to the slash-less canonical form
+// - 301s the 78 old one-mark symbol addresses to the mark's anchor on its group page, in one hop from any host
 // - Ensures every indexable HTML page has a self-referencing canonical + og:url on the canonical host
 // - Adds a site-wide JSON-LD graph (Organization, WebSite, WebPage, BreadcrumbList) when missing
 // - Removes leftover Lovable template meta (author / twitter:site)
 // Site-specific values live in src/seo.config.ts.
 import { SEO } from "../seo.config";
 import { isEditorialAdEntry } from "./ad-entry";
+import { movedSymbolPath } from "./symbol-groups";
 
 type Rewriter = {
   on(selector: string, handlers: Record<string, (x: never) => void>): Rewriter;
@@ -35,6 +37,11 @@ export function seoPreflight(request: Request): Response | null {
   if (ADSENSE && url.pathname === "/ads.txt") {
     return new Response(`google.com, ${ADSENSE.replace(/^ca-/, "")}, DIRECT, f08c47fec0942fa0
 `, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
+  }
+  const moved = movedSymbolPath(url.pathname);
+  if (moved) {
+    // Built by hand because the fragment has to survive; the query (utm tags) is kept.
+    return new Response(null, { status: 301, headers: { location: `${ORIGIN}${moved.path}${url.search}#${moved.hash}`, "cache-control": "public, max-age=3600" } });
   }
   const redirectHosts = [SEO.pagesDevHost, `www.${CANON_HOST}`].filter(Boolean) as string[];
   if (redirectHosts.includes(host)) {
