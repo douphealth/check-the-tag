@@ -9,14 +9,13 @@ export const amazonUrl = (query: string) => `https://${AMAZON.domain}/s?k=${enco
  * Labelled Amazon recommendations. Renders nothing until AMAZON.tag is set in src/monetize.config.ts.
  * Picks are product categories that follow from the page's own guidance, never a change to the verdict.
  */
-export function AmazonPicks({ title, intro, picks }: { title: string; intro?: string; picks: Pick[] }) {
+export function AmazonPicks({ title, picks }: { title: string; picks: Pick[] }) {
   if (!AMAZON.tag || !picks.length) return null;
   return (
     <aside className="mx-auto my-10 w-full max-w-6xl px-5" aria-label="Shopping suggestions">
       <div className="rounded-2xl border border-dashed border-border bg-card p-5">
         <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Shopping · Amazon</p>
         <h2 className="mt-1 text-xl font-semibold">{title}</h2>
-        {intro && <p className="mt-1 text-sm text-muted-foreground">{intro}</p>}
         <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {picks.map((p) => (
             <li key={p.query}>
@@ -29,7 +28,7 @@ export function AmazonPicks({ title, intro, picks }: { title: string; intro?: st
           ))}
         </ul>
       </div>
-      <p className="mt-2 text-xs text-muted-foreground">As an Amazon Associate we earn from qualifying purchases. Suggestions never change our research or verdicts.</p>
+      <p className="mt-2 text-xs text-muted-foreground">As an Amazon Associate we earn from qualifying purchases.</p>
     </aside>
   );
 }

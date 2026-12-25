@@ -6,10 +6,14 @@ import { ArrowRight, BookOpen, Sparkles } from "lucide-react";
 import { SYMBOLS, type CareSymbol } from "@/lib/ctt/catalog";
 import { SymbolIcon } from "@/components/ctt/SymbolIcon";
 import { Decoder } from "@/components/ctt/Decoder";
-import { FABRIC_ARTICLES, GUIDE_ARTICLES, fabricImage } from "@/lib/articles";
+import { fabricImage } from "@/lib/fabric-image";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
+  loader: async () => {
+    const { FABRIC_ARTICLES, GUIDE_ARTICLES, toCard } = await import("@/lib/articles");
+    return { fabrics: FABRIC_ARTICLES.slice(0, 4).map(toCard), guides: GUIDE_ARTICLES.map(toCard) };
+  },
   head: () => ({
     meta: [
       { title: "Check The Tag — Decode any laundry care label in seconds" },
@@ -24,6 +28,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const { fabrics, guides } = Route.useLoaderData();
   return (
     <>
       <section className="relative overflow-hidden bg-paper-glow">
@@ -64,7 +69,7 @@ function Index() {
       <section className="mx-auto max-w-7xl px-5 pt-20">
         <div className="flex items-end justify-between"><h2 className="text-4xl">Care by fabric</h2><Link to="/fabrics" className="text-sm font-semibold underline-offset-4 hover:underline">All fabrics →</Link></div>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {FABRIC_ARTICLES.slice(0, 4).map((a, i) => (
+          {fabrics.map((a, i) => (
             <Link key={a.slug} to="/fabrics/$slug" params={{ slug: a.slug }} className="tile group relative overflow-hidden rounded-3xl border bg-card">
               <img src={fabricImage(a.slug)} alt="" loading="lazy" className="h-44 w-full object-cover transition-transform duration-700 group-hover:scale-110" style={{ filter: `hue-rotate(${i * 25}deg)` }} />
               <div className="p-5"><p className="eyebrow text-muted-foreground">{a.slug}</p><p className="mt-1 font-display text-lg leading-snug">{a.title}</p></div>
@@ -76,7 +81,7 @@ function Index() {
       <section className="mx-auto max-w-7xl px-5 pt-20">
         <h2 className="text-4xl">Problem solvers</h2>
         <div className="mt-8 divide-y rounded-3xl border bg-card">
-          {GUIDE_ARTICLES.map((g) => (
+          {guides.map((g) => (
             <Link key={g.slug} to="/guides/$slug" params={{ slug: g.slug }} className="group flex items-center justify-between gap-4 px-6 py-5 transition-colors hover:bg-muted">
               <div><p className="font-display text-xl">{g.title}</p><p className="mt-1 line-clamp-1 text-sm text-muted-foreground">{g.description}</p></div>
               <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
@@ -96,7 +101,7 @@ function HeroOrbit() {
     <div className="relative mx-auto hidden aspect-square w-full max-w-sm md:block" aria-label="Illustrative wool-care label: mild 30 degree wash, no bleach, no tumble drying, dry flat, cool iron and P dry cleaning">
       <div className="absolute inset-8 rounded-full border border-dashed border-ink/20" />
       <div className="absolute inset-0 grid place-items-center">
-        <motion.div initial={{ rotate: -8, scale: 0.9, opacity: 0 }} animate={{ rotate: -4, scale: 1, opacity: 1 }} transition={{ type: "spring", delay: 0.2 }}
+        <motion.div initial={{ rotate: -8, scale: 0.9 }} animate={{ rotate: -4, scale: 1 }} transition={{ type: "spring", delay: 0.2 }}
           className="relative w-56 rounded-2xl bg-card p-5 shadow-lift">
           <div className="mx-auto -mt-8 mb-3 h-6 w-6 rounded-full border-4 border-background bg-clay" />
           <p className="eyebrow text-center text-muted-foreground">Illustrative wool label</p>
@@ -124,7 +129,7 @@ function Stats() {
     <section className="mx-auto max-w-7xl px-5 pt-20">
       <div className="grid gap-px overflow-hidden rounded-3xl border bg-border sm:grid-cols-2 lg:grid-cols-4">
         {items.map(([n, l], i) => (
-          <motion.div key={l} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }} className="bg-card p-8">
+          <motion.div key={l} initial={{ y: 20 }} whileInView={{ y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }} className="bg-card p-8">
             <p className="font-display text-5xl text-clay">{n}</p><p className="mt-2 text-sm text-muted-foreground">{l}</p>
           </motion.div>
         ))}

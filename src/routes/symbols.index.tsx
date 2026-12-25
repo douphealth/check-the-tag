@@ -7,6 +7,7 @@ import { SYMBOLS, STANDARDS, type Standard } from "@/lib/ctt/catalog";
 import { SymbolIcon } from "@/components/ctt/SymbolIcon";
 import { PageHero } from "@/components/ctt/SiteChrome";
 import { GROUP_LABEL, GROUP_ORDER } from "@/lib/groups";
+import { groupOf } from "@/lib/symbol-groups";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/symbols/")({
@@ -55,10 +56,10 @@ function SymbolsPage() {
       <div className="mx-auto max-w-7xl px-5 pt-8">
         <p className="text-sm text-muted-foreground">{list.length} symbols</p>
         <motion.div layout className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          <AnimatePresence>
+          <AnimatePresence initial={false}>
             {list.map((s) => (
               <motion.div layout key={s.id} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }}>
-                <Link to="/symbols/$id" params={{ id: s.id }} className="tile group flex h-full flex-col rounded-3xl border bg-card p-5">
+                <Link to="/symbols/$id" params={{ id: groupOf(s).slug }} hash={s.id} className="tile group flex h-full flex-col rounded-3xl border bg-card p-5">
                   <div className="flex items-start justify-between">
                     <SymbolIcon symbol={s} className="h-16 w-16 text-ink transition-transform duration-500 group-hover:rotate-[-6deg] group-hover:scale-110" />
                     <span className="eyebrow rounded-full bg-muted px-2 py-1 text-[10px]">{s.standard === "iso" ? "ISO" : "US"}</span>

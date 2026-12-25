@@ -10,6 +10,7 @@ import {
 } from "@/lib/clinic-cases";
 import { STANDARDS, SYMBOL_BY_ID } from "@/lib/ctt/catalog";
 import { SOURCES } from "@/lib/ctt/provenance";
+import { symbolTarget } from "@/lib/symbol-groups";
 
 const TITLE = "Care Label Clinic: 8 worked laundry-tag examples | Check The Tag";
 const DESCRIPTION =
@@ -196,7 +197,8 @@ function CaseStudy({ example, index }: { example: ClinicCase; index: number }) {
                     <div className="min-w-0">
                       <Link
                         to="/symbols/$id"
-                        params={{ id }}
+                        params={{ id: symbolTarget(id).slug }}
+                  hash={id}
                         className="inline-flex min-h-7 max-w-full items-center text-sm font-bold underline decoration-ink/35 underline-offset-4 hover:decoration-ink"
                       >
                         {mark.title}

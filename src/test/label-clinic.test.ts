@@ -5,7 +5,7 @@ import { SYMBOL_BY_ID } from "@/lib/ctt/catalog";
 import { decodeCare, parseShare } from "@/lib/ctt/engine";
 import { SOURCES } from "@/lib/ctt/provenance";
 import { SYMBOL_DECISIONS } from "@/lib/symbol-decisions";
-import { seoPages } from "@/seo.config";
+import { seoPages } from "@/lib/seo-pages";
 
 const get = (slug: string) => CLINIC_CASES.find((example) => example.slug === slug)!;
 
@@ -93,13 +93,13 @@ describe("worked care-label examples", () => {
   it("adds a single canonical clinic entry without removing existing routes", () => {
     const pages = seoPages();
     expect(pages.filter(({ path }) => path === "/label-clinic")).toHaveLength(1);
-    expect(pages).toContainEqual(expect.objectContaining({ path: "/symbols/iso-wash-none" }));
+    expect(pages).toContainEqual(expect.objectContaining({ path: "/symbols/international-washing" }));
     expect(pages).toContainEqual(expect.objectContaining({ path: "/wash-day" }));
   });
 });
 
 describe("editorial ad entry", () => {
-  it.each(["/", "/label-clinic", "/fabrics/wool", "/guides/bleach-symbols"])(
+  it.each(["/", "/label-clinic", "/fabrics/wool", "/guides/bleach-symbols", "/symbols/us-washing"])(
     "permits editorial entry %s",
     (path) => {
       expect(isEditorialAdEntry(new URL(path, "https://checkthetag.shop"))).toBe(true);
@@ -114,6 +114,8 @@ describe("editorial ad entry", () => {
     "/sources",
     "/symbols",
     "/symbols/iso-wash-none",
+    "/about",
+    "/contact",
     "/fabrics",
     "/guides",
   ])("excludes lookup, utility and practice entry %s", (path) => {

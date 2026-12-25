@@ -10,13 +10,16 @@ const DECODER_INPUTS = [
   "demo",
 ];
 
+// The 13 joined symbol pages (src/lib/symbol-groups.ts). Old one-mark addresses redirect and never load ads.
+const SYMBOL_GROUP_PAGE = /^\/symbols\/(?:international|us)-(?:washing|bleaching|tumble-drying|natural-drying|ironing|dry-cleaning|wet-cleaning)$/;
+
 // A fresh document only loads the ad tag on substantive editorial entries.
 // Publisher verification is kept separate and remains available elsewhere.
 export function isEditorialAdEntry({ pathname, searchParams }: URL): boolean {
   if (pathname === "/") {
     return !DECODER_INPUTS.some((key) => searchParams.has(key));
   }
-  return pathname === "/label-clinic" || /^\/(?:fabrics|guides)\/[a-z\d-]+$/.test(pathname);
+  return pathname === "/label-clinic" || /^\/(?:fabrics|guides)\/[a-z\d-]+$/.test(pathname) || SYMBOL_GROUP_PAGE.test(pathname);
 }
 
 // A loaded third-party runtime outlives TanStack's in-document route changes.
